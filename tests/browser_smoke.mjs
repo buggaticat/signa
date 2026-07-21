@@ -14,7 +14,7 @@ try {
     if (message.type() === "error" && !message.text().startsWith("INFO: Created TensorFlow Lite")) errors.push(message.text());
   });
   await page.setViewport({ width: 1440, height: 1100, deviceScaleFactor: 1 });
-  await page.goto(process.env.SIGNA_TEST_URL || "http://127.0.0.1:5000/", { waitUntil: "networkidle0" });
+  await page.goto(process.env.NOIMA_TEST_URL || "http://127.0.0.1:5000/", { waitUntil: "networkidle0" });
   await page.select("#targetLanguage", "ssr");
   await page.select("#sourceLanguage", "it");
   const independentTarget = await page.$eval("#targetLanguage", element => element.value);

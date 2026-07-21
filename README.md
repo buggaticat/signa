@@ -1,8 +1,8 @@
-# Signa
+# Noima
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Signa is a responsive prototype for exploring proposed Swiss sign-language
+Noima is a responsive prototype for exploring proposed Swiss sign-language
 renditions and practising alongside an animated source-pose skeleton. Text can
 be entered in any language; JigsawStack detects it and translates it into the
 selected German, French, or Italian written language before the chosen Swiss
@@ -69,7 +69,7 @@ cmd /c npm run test:browser
 
 The tests require the locally installed SignSuisse assets. The browser smoke
 test expects Chrome at its standard Windows installation path and a running
-app on port 5000. Override the URL with `SIGNA_TEST_URL` if needed.
+app on port 5000. Override the URL with `NOIMA_TEST_URL` if needed.
 
 ## SignSuisse lexicon integration
 

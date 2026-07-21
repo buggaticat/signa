@@ -322,7 +322,7 @@ def pose_to_canonical_motion(pose, labels: list[str]) -> dict[str, Any]:
             "face": {"brow": 0.0, "smile": 0.0, "mouth": 0.0, "blink": 0.0},
         })
     return {
-        "schema": "signa.canonical-pose/1.2",
+        "schema": "noima.canonical-pose/1.2",
         "fps": fps,
         "duration": round(max(1 / fps, frame_count / fps), 4),
         "keyframes": keyframes,

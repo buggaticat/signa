@@ -57,7 +57,7 @@ def test_all_signsuisse_pairs_have_complete_pose_data():
     assert counts == {"sgg": 9030, "ssr": 6410, "slf": 2733}
     for text, source, target in (("Hallo", "de", "sgg"), ("Bonjour", "fr", "ssr"), ("Ciao", "it", "slf")):
         result = service.translate(text, source, target)
-        assert result["motion"]["schema"] == "signa.canonical-pose/1.2"
+        assert result["motion"]["schema"] == "noima.canonical-pose/1.2"
         assert result["source_files"]
         for frame in result["motion"]["keyframes"]:
             for side in ("left", "right"):
@@ -125,7 +125,7 @@ def test_translation_job_completes_with_versioned_motion():
         time.sleep(0.05)
     assert result is not None
     assert result["glosses"] == ["GUTEN MORGEN"]
-    assert result["motion"]["schema"] == "signa.canonical-pose/1.2"
+    assert result["motion"]["schema"] == "noima.canonical-pose/1.2"
     assert result["motion"]["keyframes"]
     assert result["motion"]["keyframes"][0]["finger_curls"]["left"]
     assert len(result["motion"]["keyframes"][0]["raw_pose"]["hands"]["left"]) == 21

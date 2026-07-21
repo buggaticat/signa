@@ -1,4 +1,4 @@
-"""Signa — a local-first Swiss sign-language learning prototype.
+"""Noima — a local-first Swiss sign-language learning prototype.
 
 The real spoken-to-signed pipeline can be connected behind ``create_translation``.
 This repository does not include licensed lexicon pose data, so the default provider
@@ -257,7 +257,7 @@ def create_motion(glosses: list[str]) -> dict[str, Any]:
             })
     duration = max(sign_duration, len(glosses) * sign_duration)
     return {
-        "schema": "signa.canonical-pose/1.0",
+        "schema": "noima.canonical-pose/1.0",
         "fps": fps,
         "duration": round(duration, 3),
         "keyframes": keyframes,
@@ -292,7 +292,7 @@ def build_result(text: str, pair_key: str, translation: dict[str, str | None] | 
         motion = create_motion(glosses)
         pipeline = {
             "provider": "procedural-fallback",
-            "model_version": "signa-motion-v1",
+            "model_version": "noima-motion-v1",
             "lexicon_version": get_lexicon_service().version,
             "is_proposed": True,
             "source_files": [],
@@ -352,7 +352,7 @@ def index():
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok", service="signa")
+    return jsonify(status="ok", service="noima")
 
 
 @app.get("/favicon.ico")
