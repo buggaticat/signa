@@ -8,6 +8,47 @@ be entered in any language; JigsawStack detects it and translates it into the
 selected German, French, or Italian written language before the chosen Swiss
 sign-language rendition is created.
 
+## Built with Codex and GPT-5.6
+
+I collaborated with Codex, powered by GPT-5.6, throughout Noima's development.
+I used it first as a planning partner: we turned the initial idea into an
+incremental roadmap covering text translation, SignSuisse pose lookup, a
+browser-based signer, webcam practice, and motion feedback. I then worked with
+Codex feature by feature, reviewing each result and deciding what to build or
+change next instead of generating the entire application in one pass.
+
+Codex accelerated the implementation by helping me:
+
+- scaffold and refine the Flask, HTML, CSS, and JavaScript application;
+- connect multilingual JigsawStack translation to the SignSuisse lexicons;
+- inspect and process real `.pose` data, including phrase matching,
+  normalization, concatenation, smoothing, and wrist correction;
+- build the interactive Three.js player with seeking, speed, looping,
+  mirroring, and camera controls;
+- add the MediaPipe webcam-readiness checks, hands-free OK-sign countdown,
+  recording lifecycle, and local pose extraction;
+- implement and test the experimental normalized DTW motion comparison; and
+- diagnose integration bugs, improve responsive and accessible UI states, and
+  add automated backend and browser tests.
+
+One of the most important collaborations was resolving the 3D avatar issue.
+The early humanoid-avatar approach introduced unreliable retargeting: landmark
+positions had to become bone rotations, which caused unstable joints and risked
+distorting hand and finger motion. GPT-5.6 helped me investigate the coordinate,
+rigging, and inverse-kinematics problems and compare possible fixes. I made the
+product and engineering decision to remove the unfinished avatar and render the
+canonical source landmarks directly in Three.js. That choice made the result
+more accurate, transparent, controllable, and honest about the source data.
+
+The key product decisions remained mine: focusing on the three Swiss language
+pairs supported by the available data, keeping the selectors independent while
+clearly labelling fallback motion, processing webcam video locally, treating
+DTW as experimental rather than a correctness score, and not redistributing the
+restricted SignSuisse dataset. Codex and GPT-5.6 served as an iterative
+engineering partner--helping me explore options, write and debug code, and test
+each addition--while I set the direction, evaluated trade-offs, and chose what
+belonged in the final experience.
+
 ## Run locally
 
 ```powershell
