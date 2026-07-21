@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+node_modules/
+*.pyc
+.env
+.agents/
+.tmp-spoken-to-signed/
+
+# SignSuisse is restricted research data and may not be redistributed.
+# Keep locally acquired metadata, poses, and partial downloads out of Git.
+assets/

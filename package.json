@@ -1,0 +1,16 @@
+{
+  "name": "signa-swiss-sign-learning",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Interactive Swiss sign language learning prototype",
+  "scripts": {
+    "test:browser": "node tests/browser_smoke.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.35",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.16.0"
+  }
+}

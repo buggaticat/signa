@@ -1,0 +1,6 @@
+spoken-to-signed==0.0.2
+pose-format==0.14.1
+sign-language-datasets
+azure-storage-blob
+importlib-resources
+Flask>=3.1,<4

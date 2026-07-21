@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f1">
+    <meta name="description" content="Practise Swiss sign languages with an animated source-pose skeleton.">
+    <title>Signa — Swiss sign language practice</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23c9ef93%22/><text x=%225%22 y=%2223%22 font-size=%2220%22>✦</text></svg>">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to translation workspace</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Signa home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><path d="M11 21.5c-2.4-3.2-3.9-6.1-2.1-7.2 1.6-1 3.5 2.4 4.8 4.3-1.9-4.1-3.5-8.8-1-9.4 2.1-.5 3.4 5.3 4.2 8.4-.8-4.7-1.3-9.9 1.2-10.1 2.3-.1 2.7 6.6 3 10.2.1-4.5.1-8.4 2.3-8.2 2.2.2 1.7 7 1.5 10.8 1.5-2.7 3-5.6 4.7-4.7 2 1.1-.7 6.9-2.2 10-1.6 3.5-4.7 5.3-8.6 5.3-4.5 0-7.3-3.5-8.8-9.4Z"/></svg>
+          </span>
+          <span>Signa</span>
+        </a>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#workspace" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 4.2-.8L18 6.4 14.6 3 4.8 12.8 4 17Zm9.3-12.7 3.4 3.4M12 20h8"/></svg>
+            <span>Translate</span>
+          </a>
+          <button class="nav-item" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H4V5.5Zm16 0A2.5 2.5 0 0 0 17.5 3H14v18a3 3 0 0 1 3-3h3V5.5Z"/></svg>
+            <span>Learn</span><span class="soon">Soon</span>
+          </button>
+        </nav>
+        <div class="sidebar-foot">
+          <button class="text-button" id="aboutButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>
+            About this tool
+          </button>
+          <div class="community-note">
+            <span class="community-icon" aria-hidden="true">✦</span>
+            <p>Built for learning,<br>guided by community.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main id="workspace" class="main-content" tabindex="-1">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Translate &amp; practise</div>
+            <h1>Turn words into movement.</h1>
+            <p>Explore a proposed Swiss sign language rendition, then practise at your own pace.</p>
+          </div>
+          <button class="icon-button help-button" id="helpButton" aria-label="Open help" type="button">?</button>
+        </header>
+
+        <div class="pair-note" role="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11m0 0-3-3m3 3-3 3M17 17H6m0 0 3 3m-3-3 3-3"/></svg>
+          <span>Choose the written and signed languages independently for your learning goal.</span>
+        </div>
+
+        <section class="workspace-grid" aria-label="Translation and reference panels">
+          <article class="panel input-panel">
+            <div class="panel-top">
+              <label class="selector-label" for="sourceLanguage">Translate into</label>
+              <div class="language-select-wrap">
+                <span class="flag" id="sourceFlag" aria-hidden="true">DE</span>
+                <select id="sourceLanguage" class="language-select">
+                  <option value="de">German</option>
+                  <option value="fr">French</option>
+                  <option value="it">Italian</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="composeState" class="panel-body compose-state">
+              <label class="sr-only" for="sourceText">Text to translate</label>
+              <textarea id="sourceText" maxlength="240" rows="8" placeholder="Type in any language…">Guten Morgen, wie geht es dir?</textarea>
+              <div class="writing-tools">
+                <span class="guidance">Any language is detected and translated before sign lookup.</span>
+                <span id="charCount" class="char-count">30 / 240</span>
+              </div>
+              <div class="example-row" aria-label="Example phrases">
+                <span>Try</span>
+                <button type="button" class="example-chip" data-lang="de" data-text="Guten Morgen">Guten Morgen</button>
+                <button type="button" class="example-chip" data-lang="de" data-text="Danke">Danke</button>
+                <button type="button" class="example-chip" data-lang="de" data-text="Wie geht es dir?">Wie geht es dir?</button>
+              </div>
+            </div>
+
+            <div id="practiceState" class="panel-body practice-state" hidden>
+              <div class="practice-heading">
+                <button class="back-button" id="closePractice" type="button" aria-label="Return to text input">←</button>
+                <div><span class="step-label">Your turn</span><h2>Set up your camera</h2></div>
+              </div>
+              <div class="camera-frame">
+                <video id="cameraPreview" autoplay muted playsinline></video>
+                <video id="reviewVideo" controls playsinline hidden></video>
+                <div id="cameraPlaceholder" class="camera-placeholder">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15h22a4 4 0 0 1 4 4v16H8a4 4 0 0 1-4-4V19a4 4 0 0 1 4-4Zm26 8 10-6v17l-10-6"/></svg>
+                  <p>Camera preview will appear here</p>
+                </div>
+                <div id="countdownOverlay" class="countdown-overlay" hidden aria-live="assertive"><span id="countdownNumber">3</span><small>Get ready</small></div>
+                <div id="liveMirrorBadge" class="live-mirror-badge" hidden>Mirrored live preview</div>
+                <div class="recording-badge" id="recordingBadge" hidden><span></span> Recording <b id="recordTimer">0:00</b></div>
+              </div>
+              <div id="readinessArea">
+                <div id="detectorStatus" class="detector-status"><span></span>Loading body and hand detection…</div>
+                <div id="gesturePrompt" class="gesture-prompt">
+                  <span>OK</span><p><b>Hands-free start</b><small>Once ready, hold an OK sign with either hand</small></p>
+                </div>
+                <div class="checklist" aria-live="polite">
+                  <div class="check-item" id="cameraCheck"><span>1</span><p><b>Camera</b><small>Waiting for access</small></p></div>
+                  <div class="check-item" id="lightCheck"><span>2</span><p><b>Lighting</b><small>We’ll check your preview</small></p></div>
+                  <div class="check-item" id="frameCheck"><span>3</span><p><b>Shoulders</b><small>Looking for both shoulders</small></p></div>
+                  <div class="check-item" id="handsCheck"><span>4</span><p><b>Hands</b><small>Looking for both hands and fingers</small></p></div>
+                </div>
+                <label class="consent-row"><input id="consentCheck" type="checkbox"><span>I consent to processing this clip for practice feedback. Raw video stays in this browser.</span></label>
+              </div>
+              <div id="reviewArea" class="review-area" hidden>
+                <div class="trim-heading"><span>Review your clip</span><div class="review-heading-actions"><small id="analysisStatus">Preparing your recording…</small><button id="reviewLoopButton" class="mini-button" type="button" aria-pressed="false">Loop selection</button></div></div>
+                <div class="trim-controls">
+                  <label>Start <input id="trimStart" type="range" min="0" max="100" value="0"><output id="trimStartOut">0:00</output></label>
+                  <label>End <input id="trimEnd" type="range" min="0" max="100" value="100"><output id="trimEndOut">0:00</output></label>
+                </div>
+              </div>
+            </div>
+
+            <footer class="panel-footer">
+              <div id="composeActions" class="footer-row">
+                <span id="privacyHint" class="privacy-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2m-11 0h12v10H6V10Z"/></svg>Not saved here; sent to JigsawStack when enabled</span>
+                <div class="compose-buttons">
+                  <button id="translateButton" class="primary-button" type="button"><span>Translate</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></button>
+                  <div id="lessonPracticeCta" class="lesson-practice-cta" hidden>
+                    <small>Live camera · experimental score</small>
+                    <button id="tryButton" class="primary-button record-cta" type="button"><i aria-hidden="true"></i><span>Record &amp; get feedback</span></button>
+                  </div>
+                </div>
+              </div>
+              <div id="practiceActions" class="practice-actions" hidden>
+                <button id="recordButton" class="primary-button" type="button" disabled>Start recording</button>
+                <button id="retakeButton" class="secondary-button" type="button" hidden>Re-record</button>
+                <button id="useClipButton" class="primary-button" type="button" hidden>Use this clip</button>
+                <button id="syncButton" class="primary-button" type="button" hidden>Play together</button>
+              </div>
+            </footer>
+          </article>
+
+          <article class="panel reference-panel">
+            <div class="panel-top">
+              <label class="selector-label" for="targetLanguage">Show me</label>
+              <div class="language-select-wrap target-wrap">
+                <span class="sign-icon" aria-hidden="true">⌁</span>
+                <select id="targetLanguage" class="language-select">
+                  <option value="sgg">Swiss German Sign Language</option>
+                  <option value="ssr">Swiss French Sign Language</option>
+                  <option value="slf">Swiss Italian Sign Language</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="emptyState" class="reference-empty">
+              <div class="empty-illustration" aria-hidden="true">
+                <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+                <svg viewBox="0 0 120 120"><path d="M50 70c-8-12-14-25-7-29 6-3 12 10 16 17-5-14-8-28 0-30 7-1 10 18 12 29-1-16 0-32 8-32 8 1 6 24 6 35 5-9 12-22 19-18 8 5-4 25-9 34-6 11-15 17-28 17-13 0-22-9-17-23Z"/><path class="spark" d="m25 30 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Zm70 58 1.5 4.5L101 94l-4.5 1.5L95 100l-1.5-4.5L89 94l4.5-1.5L95 88Z"/></svg>
+              </div>
+              <h2>Your signer will appear here</h2>
+              <p>Enter a short sentence and we’ll create an animated pose rendition for you to explore.</p>
+              <div class="feature-pills"><span>Slow it down</span><span>Replay any part</span><span>Change the view</span></div>
+            </div>
+
+            <div id="loadingState" class="loading-state" hidden aria-live="polite">
+              <div class="motion-loader"><span></span><span></span><span></span></div>
+              <h2 id="loadingStage">Preparing translation</h2>
+              <p>Creating a proposed signing rendition…</p>
+              <div class="progress-track"><span id="progressBar"></span></div>
+            </div>
+
+            <div id="signerState" class="signer-state" hidden>
+              <div class="signer-toolbar">
+                <span class="proposed-badge"><i></i><span id="renditionBadgeText">Proposed rendition</span></span>
+                <div class="view-buttons" aria-label="Camera view">
+                  <button class="mini-button active" type="button" data-view="front">Front</button>
+                  <button class="mini-button" type="button" data-view="side">Side</button>
+                  <button class="mini-button" type="button" data-view="free">Free</button>
+                </div>
+              </div>
+              <div id="signerCanvas" class="signer-canvas" aria-label="Animated source pose skeleton" role="img">
+                <div id="mirroredBadge" class="mirrored-badge" hidden>Mirrored</div>
+                <div class="canvas-tip">Drag to rotate · scroll to zoom</div>
+              </div>
+              <div class="gloss-strip">
+                <p id="translationInfo" class="translation-info" hidden></p>
+                <div class="gloss-title"><span>Gloss sequence</span><button id="glossHelp" type="button" aria-label="What is a gloss?">?</button></div>
+                <div id="glosses" class="glosses"></div>
+                <p id="unsupportedWarning" class="unsupported-warning" hidden></p>
+              </div>
+              <div class="player-controls">
+                <div class="timeline-wrap">
+                  <span id="currentTime">0:00</span>
+                  <div class="range-stack">
+                    <div id="loopHighlight" class="loop-highlight"></div>
+                    <input id="timeline" class="timeline" type="range" min="0" max="1000" value="0" aria-label="Animation timeline">
+                  </div>
+                  <span id="durationTime">0:00</span>
+                </div>
+                <div class="control-row">
+                  <div class="control-group">
+                    <button id="restartButton" class="control-button" type="button" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M5 7v5h5M6 11a7 7 0 1 1 1 5"/></svg></button>
+                    <button id="stepBack" class="control-button" type="button" aria-label="Step backward"><svg viewBox="0 0 24 24"><path d="m11 8-5 4 5 4V8Zm7 0-5 4 5 4V8Z"/></svg></button>
+                    <button id="playButton" class="play-button" type="button" aria-label="Play"><svg class="play-icon" viewBox="0 0 24 24"><path d="m9 7 8 5-8 5V7Z"/></svg><svg class="pause-icon" viewBox="0 0 24 24" hidden><path d="M9 7v10m6-10v10"/></svg></button>
+                    <button id="stepForward" class="control-button" type="button" aria-label="Step forward"><svg viewBox="0 0 24 24"><path d="m6 8 5 4-5 4V8Zm7 0 5 4-5 4V8Z"/></svg></button>
+                  </div>
+                  <div class="control-group options-group">
+                    <select id="speedSelect" class="speed-select" aria-label="Playback speed"><option>.25×</option><option>.5×</option><option>.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option></select>
+                    <button id="loopButton" class="control-button labelled" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3m13-2v2a3 3 0 0 1-3 3H4"/></svg><span>Loop</span></button>
+                    <button id="mirrorButton" class="control-button labelled" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M9 7 4 12l5 5m6-10 5 5-5 5"/></svg><span>Mirror</span></button>
+                  </div>
+                </div>
+                <div id="loopControls" class="loop-controls" hidden>
+                  <label>Loop from <input id="loopStart" type="range" min="0" max="100" value="0"></label>
+                  <label>to <input id="loopEnd" type="range" min="0" max="100" value="100"></label>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section id="resultsSection" class="results-section" hidden aria-live="polite">
+          <div class="results-heading"><div><span class="step-label">Practice feedback</span><h2>A useful signal, not a verdict.</h2></div><button id="deleteRecording" class="danger-link" type="button">Delete recording</button></div>
+          <div class="result-grid">
+            <article class="result-card quality-card"><span class="result-kicker">Recording quality</span><div class="score-line"><strong id="qualityScore">—</strong><span>/ 100</span></div><h3 id="qualityStatus">Checking…</h3><p>Framing and timing quality determine how reliable feedback can be.</p></article>
+            <article class="result-card similarity-card"><span class="experimental-tag">Experimental DTW</span><span class="result-kicker">Practice similarity</span><div class="similarity-heading"><h3 id="similarityBand">—</h3><strong id="motionScore">—</strong></div><div class="metric-grid"><div><span>Timing</span><b id="timingScore">—</b></div><div><span>Hand shape/path</span><b id="handsScore">—</b></div><div><span>Arm trajectory</span><b id="trajectoryScore">—</b></div><div><span>Upper body</span><b id="upperBodyScore">—</b></div></div><p id="dtwDistance">Constrained multivariate DTW distance: —</p></article>
+            <article class="result-card cue-card"><span class="result-kicker">What to try next</span><ul id="feedbackCues"></ul></article>
+          </div>
+        </section>
+
+        <footer class="disclaimer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></svg>
+          <p><b>A learning aid, not a certified translation.</b> Sign languages have their own grammar and culture. Generated renditions can be incomplete; learn with qualified instructors and native signers.</p>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="infoDialog" class="info-dialog">
+      <button id="closeDialog" class="dialog-close" type="button" aria-label="Close">×</button>
+      <span class="dialog-icon">✦</span>
+      <h2>Practise with context</h2>
+      <p>Glosses are written labels used to identify signs; they are not the sign language itself. This prototype uses procedural demonstration motion because the local lexicon contains no pose files.</p>
+      <div class="dialog-callout"><b>What’s ready</b><p>Interactive playback, supported language pairing, webcam recording, clip review, and transparent experimental feedback.</p></div>
+      <button class="primary-button" id="dialogDone" type="button">Got it</button>
+    </dialog>
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
